@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r=0 由 0 < r 排除，负整数由自然数类型排除。r=1 与 r=2 都在范围内，任意大正整数也在范围内。",
+      "clause": "positive-multiplicity",
+      "conclusion": "对每个符合条件的 r，必须有一个能使所有足够大的尺寸达到该重数的阈值。单独完成一个固定实例只回答相应子问。",
+      "definitions": "r 是每个被覆盖整数所需命中的不同素数模数的最低数量。原文的至少 r 与 Lean 后文的 r ≤ 计数一致。",
+      "dependencies": "Acta 1979 印刷第 79 页第 3 节末句括号写 at least r。第 689 题的变体文字把 r 明确为固定整数。",
+      "hypotheses": "重数须为正整数，题面和 Lean 都容许 r=1。重数 r 可以预先任取，后续尺寸、整数和素数的选择遵守该 r。",
+      "nonvacuity": "若允许 r=0，任何剩余类选择均达到零重覆盖。正性保证至少有一次命中，并使冻结命题继续要求 r=3 及更高重数。",
+      "quantifiers": "最外层对每个自然数 r 作全称量化，再以 0 < r 限定到正整数。阈值和所选剩余类的存在量词都在它后面。",
+      "scope_and_credit": "Erdős 的 Acta 括号变体支持正整数重数的全称范围。Chojecki 的定理 1.1 和固定 Formal Conjectures 第 46–49 行的结论限于重数 2。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值处 n=N 已受结论约束。把严格条件 n>N 换成从 N+1 起可保持最终性的含义。n 的正性可通过将阈值提高到至少 1 表示。",
+      "clause": "threshold-depending-on-multiplicity",
+      "conclusion": "任给正整数 r，须找到 N，使包括 N 在内的每个更大尺寸都有达到 r 重的配置。这给出了重数下界随尺寸最终超过任意固定目标的含义。",
+      "definitions": "自然数 N 对应双语稿的阈值 N₀(r)。Lean 以依赖于外层 r 的存在量词表示阈值，可据此为各 r 选择 N。",
+      "dependencies": "Bloom 第 689 题正文后的变体明确写 sufficiently large depending on r。Er80 第 108 页称 f(x) 随 x 趋于无穷，表明最终超过任意固定重数的量词顺序。",
+      "hypotheses": "固定的 r 已满足正性。冻结命题对阈值只要求存在，启动每个尺寸的覆盖要求时使用 N ≤ n。",
+      "nonvacuity": "对每个自然数阈值，都存在无限多个不小于它的正整数尺寸。量词顺序禁止在看到 n 之后才另选一个更大的 N 以跳过该 n。",
+      "quantifiers": "∀ r 与 0 < r 先于 ∃ N，而 ∀ n 位于 ∃ N 之后。每个正整数重数可选各自的 N，同一个 N 控制该 r 的全部后续尺寸。",
+      "scope_and_credit": "Acta 末句给出 r 重问题，Bloom 明写阈值依赖，Er80 提供趋于无穷的相关表述。Er80 对被覆盖整数使用严格端点，冻结稿的闭端点来自 Acta。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=N 时条件成立。n=0 时 Finset.Icc 1 0 为空。n=1 时该集合含 1 而素数区间为空，所以正重数条件在尺寸 1 无法满足。",
+      "clause": "every-sufficiently-large-size",
+      "conclusion": "覆盖成立需遍及阈值以上的全部尺寸，包括那些不是素数的尺寸。见证 c 可以随着尺寸和已固定的重数改变。",
+      "definitions": "n 同时是被覆盖正整数的上端点和可用素数的上端点。稿件中的 n 为正整数，Lean 使用自然数并以区间下端点 1 划定被覆盖集合。",
+      "dependencies": "Bloom 第 689 题的 sufficiently large 解释了尺寸的最终全称。固定 Formal Conjectures 的 atTop 为双重子问表达同样的尺寸结构。",
+      "hypotheses": "给定正重数 r 及其阈值 N，只在 n≥N 时要求配置。允许自然数中的 0 可由把阈值换为 max N 1 消除，对正尺寸的存在命题等价。",
+      "nonvacuity": "对任何选定的阈值，取 n≥max N 2 就有非空的被覆盖区间和可用素数。仅有无穷多个成功尺度未达到这里的全称条件。",
+      "quantifiers": "阈值确定后，全称量化所有 n，再在条件 N ≤ n 下存在量化 c。每个尺寸可分别选择配置，整个配置先于被覆盖整数 x 选定。",
+      "scope_and_credit": "阈值的写法归于 Bloom 对晚期尺寸的明确表述。Acta 的同一个 n 限定两边。后来的双重覆盖结果在重数 2 时满足这项尺寸要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n≥2 时包含模数 2。若 n 是素数，模数 n 也可用。自然数 0 可作为代表，因此零剩余类在允许范围内。",
+      "clause": "one-residue-per-prime",
+      "conclusion": "每个可用素数提供一个预先选定的类。当且仅当 c p 与 x 在模 p 下同余时，该素数给 x 提供一次命中。",
+      "definitions": "c p 是模 p 的自然数代表。取余得到标准代表，也可由每个标准代表定义函数，并在范围外把函数任意延拓。",
+      "dependencies": "Acta 第 79 页为每个允许的 prime p 选 residue c_p。Lean 以函数编码该选择，随后使用素性过滤和自然数模同余。",
+      "hypotheses": "允许的模数是 2≤p≤n 的素数。c 在非素数或区间外的值不参与计数，故函数总定义不产生额外数学条件。",
+      "nonvacuity": "总函数本身易选，关键约束是同一组代表必须同时覆盖区间内的全部整数。逐点另选 c 会改变冻结命题。",
+      "quantifiers": "对当前 n 存在一个函数 c。其取值在审查任一 x 前已选定，并为范围内每个素数给出唯一一个剩余类的代表元。",
+      "scope_and_credit": "该选择附属于 Erdős 的素数模数问题。Er80 紧接着讨论的 F(x) 允许所有整数模数，那里关于增长的结论属于另一命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n≥1 时两端都包含，n=1 时两端是同一个整数。Er80 原扫描中被覆盖整数满足严格上界，冻结稿依据 Acta 保留闭上端点。",
+      "clause": "closed-target-interval",
+      "conclusion": "从 x=1 到 x=n 的所有整数都必须达到至少 r 重。即使 n 是合数，x=n 仍须达到同等覆盖。",
+      "definitions": "Finset.Icc 1 n 是自然数闭区间，恰好枚举 1≤x≤n 的整数。变量 x 可为素数、合数或 1。",
+      "dependencies": "Acta 第 79 页扫描页实读 positive integer x≤n。Er80 第 108 页问题 6 用 n<x，且该句字面未重写 positive。",
+      "hypotheses": "在正尺寸 n 和固定配置 c 下，x 的唯一额外要求是属于自然数闭区间 [1,n]。区间端点直接采用 Acta 末句。",
+      "nonvacuity": "每个足够大的正尺寸都含 x=1 和 x=n。仅覆盖内部点不能满足冻结命题，也不能自动声称覆盖遗漏的顶点。",
+      "quantifiers": "x 的全称量词位于当前 r、N、n 以及所选配置 c 之后。同一个 c 必须对闭区间内每个 x 达到要求。",
+      "scope_and_credit": "Er80 的严格上端点是相关版本的区别。按正初始区间理解时，若仅使用整数截点，可在 n+1 调用 r+1 重覆盖并移去至多一个额外素数 n+1，由此恢复任意固定 r 的闭区间范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "2 和 n 都纳入候选区间，n 还须为素数才计入。计数正好等于 r 时成立。同一个素数即使可用多个整数代表，也只会计一次。",
+      "clause": "count-distinct-prime-congruences",
+      "conclusion": "过滤结果的基数至少为 r。当一个 x 命中多于 r 个不同素数时，仍然满足冻结要求。",
+      "definitions": "Finset.Icc 2 n 枚举各个自然数候选模数，p.Prime 与自然数模同余筛出命中项。有限集的 card 让每个素数最多计一次。",
+      "dependencies": "Acta 末句要求 at least r of the congruences，前文每个素数恰有一个类。Lean 的 Prime、ModEq、Finset.filter 与 card 保留这四层含义。",
+      "hypotheses": "允许的模数满足闭区间和素性两个条件，命中另需 c p ≡ x [MOD p]。自然数同余具有对称性，正好对应稿件中的 x ≡ c_p。",
+      "nonvacuity": "单个素数贡献至多一个命中。如果可用素数数量少于正重数 r，则任何配置都无法覆盖非空区间。这是命题保留的真实边界。",
+      "quantifiers": "对每个 x，以同一个 c 在闭素数范围中数命中项，再要求计数至少为固定的 r。计数和阈值比较均在 x 的全称量词内。",
+      "scope_and_credit": "Open question 分类对应 Acta 询问的任意重数命题。所引双重结果推出重数 1 和 2 的实例。Green 第 45 题是重数 10 的提问，所核文献未给这一冻结全称命题的完整答案。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63c674db7a722cbae02a1760019185417b540d8d03127cf3a87b167a5ab5db46",
+  "repository": "lean4human/L4H-20261215-042730-2DB0-ErdosPrimeResidueClassCoveringAtAnyFixedMultiplicity",
+  "reviewer_operation": "site-review-hUEyl03_rrw3RdiVx_xr0A-YxVlgvt_ZgdBAVYT0PhM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Acta 1979 印刷第 79 页第 3 节末段用 2≤p≤n、正整数 x≤n 与 at least 2 (or at least r) 分别固定模数、闭区间和变体。固定索引第 689 题把最终尺寸的阈值依赖于预先选择的 r 说清。Er80 印刷第 108 页问题 6 的式 (7) 选 p≤x，使用严格 n<x，并依次问最终双重覆盖与 f(x) 是否趋于无穷。后者意为每个固定重数有各自的最终阈值。综述的该句字面没有重新写正性，正初始区间的读法由 Acta 以及该问题的上下文支持。按这一区间理解，整数截点下严格版本的任意重数结论可在 n+1 用 r+1，再移去至多一个额外素数 n+1，得到闭区间重数 r。反向可直接缩小覆盖区间。Er80 的已知增长针对全整数模数的 F(x)。Chojecki 2026 年 4 月 27 日稿定理 1.1、Formal Conjectures 固定版第 34–49 行与其指向的固定 Lean 定理仅给闭区间最终双重覆盖，由此也可得一重。Green 第 45 题提出十重个案。现有引文的这些范围支持 Paul Erdős 署名、1979 原文位置以及 open-question 登记。",
+  "source_digest": "d8710360bad22b3dd6d7523504ecbfdfb884fe3d08b15a9c5fec836209d15817",
+  "target_id": "proposition"
+}

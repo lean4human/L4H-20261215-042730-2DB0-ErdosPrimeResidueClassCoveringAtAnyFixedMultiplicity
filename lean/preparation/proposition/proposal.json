@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every fixed positive integer $r$",
+      "id": "positive-multiplicity",
+      "lean_fragment": "∀ r : ℕ, 0 < r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在依赖于 $r$ 的阈值 $N_0(r)$",
+      "id": "threshold-depending-on-multiplicity",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $n\\ge N_0(r)$",
+      "id": "every-sufficiently-large-size",
+      "lean_fragment": "∀ n : ℕ, N ≤ n → ∃ c : ℕ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose one residue class $c_p\\bmod p$ for each prime $p$ with $2\\le p\\le n$.",
+      "id": "one-residue-per-prime",
+      "lean_fragment": "∃ c : ℕ → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $x$ with $1\\le x\\le n$",
+      "id": "closed-target-interval",
+      "lean_fragment": "∀ x ∈ Finset.Icc 1 n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$x\\equiv c_p\\pmod p$ for at least $r$ distinct primes $2\\le p\\le n$",
+      "id": "count-distinct-prime-congruences",
+      "lean_fragment": "r ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ c p ≡ x [MOD p])).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b16a687b01e9a3d1221e5321a27acf6b45070ef1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition makes the quantifier order explicit, uses both closed intervals from Acta, and counts distinct prime moduli. It records what a full proof or disproof must settle.",
+      "credit": "Paul Erdős posed the higher-multiplicity variant in Acta in 1979 and asked about multiplicity tending to infinity in his 1980 survey. Thomas F. Bloom’s Problem 689 makes the dependence of the threshold explicit. P. Chojecki’s Theorem 1.1 and the fixed Formal Conjectures reference concern eventual double coverage.",
+      "motivation": "Erdős asked whether one residue class per prime can cover every integer in a long initial interval with any prescribed multiplicity. The length required for the construction may depend on that multiplicity.",
+      "statement": "For every fixed positive integer $r$, is there a threshold $N_0(r)$ such that, for every $n\\ge N_0(r)$, the residue classes can be chosen so that every integer $x$ with $1\\le x\\le n$ satisfies $x\\equiv c_p\\pmod p$ for at least $r$ distinct primes $2\\le p\\le n$?",
+      "title": "Erdős’s question on prime residue class coverings of any fixed multiplicity"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确给出量词顺序，保留 Acta 的两个闭区间，并按不同的素数模数计数。该命题规定了完整证明或否证需要回答的范围。",
+      "credit": "Paul Erdős 在 1979 年 Acta 论文中提出任意重数变体，并在 1980 年综述中询问重数是否趋于无穷。Thomas F. Bloom 的第 689 题明确写出阈值对重数的依赖。Chojecki 的定理 1.1 及固定版 Formal Conjectures 所引结果处理最终双重覆盖。",
+      "motivation": "Erdős 问，在每个素数模数下只选一个剩余类，能否让初始区间内的每个整数都达到任意预先给定的覆盖重数。区间长度的阈值可以随重数变化。",
+      "statement": "对每个固定的正整数 $r$，是否存在依赖于 $r$ 的阈值 $N_0(r)$，使得对每个 $n\\ge N_0(r)$ 都能选取这些剩余类，并使每个满足 $1\\le x\\le n$ 的整数 $x$ 都对至少 $r$ 个满足 $2\\le p\\le n$ 的不同素数满足 $x\\equiv c_p\\pmod p$？",
+      "title": "Erdős 的任意固定重数素数模剩余类覆盖问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-042730-2DB0-ErdosPrimeResidueClassCoveringAtAnyFixedMultiplicity",
+  "review_scope": {
+    "boundary_cases": "n=N、x=1、x=n、p=2，以及 n 是素数时 p=n，均计入相应条件。n=0 时区间空，改选 N≥1 可使尺寸域和稿件字面一致。n=1 对正重数失败。",
+    "correspondence": {
+      "conclusion": "每个 1≤x≤n 至少命中 r 个不同素数的选定剩余类。形式命题固定肯定方向，命题的证明或否证可回答原文的是非提问。",
+      "correspondence": "双语稿给出 ∀r>0 ∃N ∀n≥N ∃c ∀x∈[1,n] 的顺序。Lean 用两个 Finset.Icc 保留闭区间，用素性与同余的交集计数。代表和被比较整数的顺序因同余对称而等价。",
+      "definitions": "r 是所需最小覆盖重数，n 是两个闭区间的共同上端。每个 2≤p≤n 的素数选一个模 p 剩余类，命中数量以不同素数计。",
+      "hypotheses": "r 为正整数。对每个 r 先选阈值，然后对所有 n≥N 逐个选择一组剩余类。n 的正性通过提高阈值到至少 1 与 Lean 的自然数写法等价。",
+      "reviewer": "site-review-hUEyl03_rrw3RdiVx_xr0A-YxVlgvt_ZgdBAVYT0PhM",
+      "scope": "Acta 原问未在该版得到任意重数答案。Er80 第 108 页的严格上界版本、固定 Formal Conjectures 的双重结果、Green 第 45 题的十重提问分别有各自范围。保留数论、研究论文、开放问题及 Erdős 问题集合的分类。",
+      "source_statement": "Paul Erdős，Acta 33（1979）印刷第 79 页，第 3 节最后一句，括号 or at least r。Bloom 第 689 题在主问题后明写充分大尺寸可以依赖固定的 r。"
+    },
+    "dependencies": "固定稿与 Target.lean 的字面对应、原页扫描和第 689 题变体支持来源审查。KaTeX 0.19.1 实际渲染两种语言的 27 个公式实例。Lean 语义依据 Mathlib 的有限闭区间、素性与同余做静态比对。",
+    "domains": "r、n、N、x 及模 p 代表均由自然数实现，r 限正，x 限正闭区间。每个可用模数须素且位于 [2,n]。选择自然数代表覆盖每个模 p 剩余类。",
+    "nonvacuity": "任取阈值仍有无限多个尺寸需验证。每个正重数都必须处理，且在 n≥2 时覆盖集合与素数集合均非空。单点、单个尺寸或仅重数 2 的结论只满足相应实例。",
+    "preparer": "site-publication-b16a687b01e9a3d1221e5321a27acf6b45070ef1",
+    "reviewer": "site-review-hUEyl03_rrw3RdiVx_xr0A-YxVlgvt_ZgdBAVYT0PhM",
+    "source_sha256": "d8710360bad22b3dd6d7523504ecbfdfb884fe3d08b15a9c5fec836209d15817",
+    "target_digest": "e622003147d21ce1fca448127327576a73ffafe0c8b43befb8b8e37ae7e18a20"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős, Some unconventional problems in number theory, Section 3, printed page 79, parenthetical extension of the closing question. The fixed multiplicity and dependence of the threshold are explicit in Erdős Problems 689.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős included the higher-multiplicity question. Thomas F. Bloom’s index spells out that the threshold may depend on the fixed multiplicity. The later twofold result reported by Formal Conjectures concerns the case of multiplicity two.",
+    "revision": "b16a687b01e9a3d1221e5321a27acf6b45070ef1",
+    "sha256": "d8710360bad22b3dd6d7523504ecbfdfb884fe3d08b15a9c5fec836209d15817"
+  },
+  "source_digest": "d8710360bad22b3dd6d7523504ecbfdfb884fe3d08b15a9c5fec836209d15817",
+  "sources": {
+    "README.md": {
+      "sha256": "d8710360bad22b3dd6d7523504ecbfdfb884fe3d08b15a9c5fec836209d15817"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ r : ℕ, 0 < r →\n  ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∃ c : ℕ → ℕ,\n    ∀ x ∈ Finset.Icc 1 n,\n      r ≤ ((Finset.Icc 2 n).filter (fun p => p.Prime ∧ c p ≡ x [MOD p])).card\n)\n",
+    "state": "preparing",
+    "target_digest": "e622003147d21ce1fca448127327576a73ffafe0c8b43befb8b8e37ae7e18a20"
+  },
+  "target_id": "proposition"
+}

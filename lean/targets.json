@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e622003147d21ce1fca448127327576a73ffafe0c8b43befb8b8e37ae7e18a20",
-      "source": {
-        "revision": "b16a687b01e9a3d1221e5321a27acf6b45070ef1",
-        "path": "README.md",
-        "sha256": "d8710360bad22b3dd6d7523504ecbfdfb884fe3d08b15a9c5fec836209d15817",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős, Some unconventional problems in number theory, Section 3, printed page 79, parenthetical extension of the closing question. The fixed multiplicity and dependence of the threshold are explicit in Erdős Problems 689.",
-        "prior_credit": "Paul Erdős included the higher-multiplicity question. Thomas F. Bloom’s index spells out that the threshold may depend on the fixed multiplicity. The later twofold result reported by Formal Conjectures concerns the case of multiplicity two."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed positive integer $r$, is there a threshold $N_0(r)$ such that, for every $n\\ge N_0(r)$, the residue classes can be chosen so that every integer $x$ with $1\\le x\\le n$ satisfies $x\\equiv c_p\\pmod p$ for at least $r$ distinct primes $2\\le p\\le n$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 的任意固定重数素数模剩余类覆盖问题",
           "value": "固定重数、阈值和区间长度的量词顺序，使完整解答需要覆盖每个固定重数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=N、x=1、x=n、p=2，以及 n 是素数时 p=n，均计入相应条件。n=0 时区间空，改选 N≥1 可使尺寸域和稿件字面一致。n=1 对正重数失败。",
+        "correspondence": {
+          "conclusion": "每个 1≤x≤n 至少命中 r 个不同素数的选定剩余类。形式命题固定肯定方向，命题的证明或否证可回答原文的是非提问。",
+          "correspondence": "双语稿给出 ∀r>0 ∃N ∀n≥N ∃c ∀x∈[1,n] 的顺序。Lean 用两个 Finset.Icc 保留闭区间，用素性与同余的交集计数。代表和被比较整数的顺序因同余对称而等价。",
+          "definitions": "r 是所需最小覆盖重数，n 是两个闭区间的共同上端。每个 2≤p≤n 的素数选一个模 p 剩余类，命中数量以不同素数计。",
+          "hypotheses": "r 为正整数。对每个 r 先选阈值，然后对所有 n≥N 逐个选择一组剩余类。n 的正性通过提高阈值到至少 1 与 Lean 的自然数写法等价。",
+          "reviewer": "site-review-hUEyl03_rrw3RdiVx_xr0A-YxVlgvt_ZgdBAVYT0PhM",
+          "scope": "Acta 原问未在该版得到任意重数答案。Er80 第 108 页的严格上界版本、固定 Formal Conjectures 的双重结果、Green 第 45 题的十重提问分别有各自范围。保留数论、研究论文、开放问题及 Erdős 问题集合的分类。",
+          "source_statement": "Paul Erdős，Acta 33（1979）印刷第 79 页，第 3 节最后一句，括号 or at least r。Bloom 第 689 题在主问题后明写充分大尺寸可以依赖固定的 r。"
+        },
+        "dependencies": "固定稿与 Target.lean 的字面对应、原页扫描和第 689 题变体支持来源审查。KaTeX 0.19.1 实际渲染两种语言的 27 个公式实例。Lean 语义依据 Mathlib 的有限闭区间、素性与同余做静态比对。",
+        "domains": "r、n、N、x 及模 p 代表均由自然数实现，r 限正，x 限正闭区间。每个可用模数须素且位于 [2,n]。选择自然数代表覆盖每个模 p 剩余类。",
+        "evidence": {
+          "audit_sha256": "95add0ee7feadc986c58c07624a432eb01c5f62329714dd0ee3031e0d3f9090a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63c674db7a722cbae02a1760019185417b540d8d03127cf3a87b167a5ab5db46"
+        },
+        "nonvacuity": "任取阈值仍有无限多个尺寸需验证。每个正重数都必须处理，且在 n≥2 时覆盖集合与素数集合均非空。单点、单个尺寸或仅重数 2 的结论只满足相应实例。",
+        "preparer": "site-publication-b16a687b01e9a3d1221e5321a27acf6b45070ef1",
+        "reviewer": "site-review-hUEyl03_rrw3RdiVx_xr0A-YxVlgvt_ZgdBAVYT0PhM",
+        "source_sha256": "d8710360bad22b3dd6d7523504ecbfdfb884fe3d08b15a9c5fec836209d15817",
+        "target_digest": "e622003147d21ce1fca448127327576a73ffafe0c8b43befb8b8e37ae7e18a20"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Some unconventional problems in number theory, Section 3, printed page 79, parenthetical extension of the closing question. The fixed multiplicity and dependence of the threshold are explicit in Erdős Problems 689.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős included the higher-multiplicity question. Thomas F. Bloom’s index spells out that the threshold may depend on the fixed multiplicity. The later twofold result reported by Formal Conjectures concerns the case of multiplicity two.",
+        "revision": "b16a687b01e9a3d1221e5321a27acf6b45070ef1",
+        "sha256": "d8710360bad22b3dd6d7523504ecbfdfb884fe3d08b15a9c5fec836209d15817"
+      },
+      "state": "ready",
+      "target_digest": "e622003147d21ce1fca448127327576a73ffafe0c8b43befb8b8e37ae7e18a20"
     }
   }
 }
