@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-042730-2DB0-ErdosPrimeResidueClassCoveringAtAnyFixedMultiplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e622003147d21ce1fca448127327576a73ffafe0c8b43befb8b8e37ae7e18a20",
+      "source": {
+        "revision": "3fdc2e10d2a25c2a8015b6083aa811b560acfc6d",
+        "path": "README.md",
+        "sha256": "37a1f85bd94799c5ea645a971a7a1dfa4bdbd0aa9a1e236885c7b6f02edced0d",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, Some unconventional problems in number theory, Section 3, printed page 79, parenthetical extension of the closing question. The fixed multiplicity and dependence of the threshold are explicit in Erdős Problems 689.",
+        "prior_credit": "Paul Erdős included the higher-multiplicity question. Thomas F. Bloom’s index spells out that the threshold may depend on the fixed multiplicity. The later twofold result reported by Formal Conjectures concerns the case of multiplicity two."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed positive integer $r$, is there a threshold $N_0(r)$ such that, for every $n\\ge N_0(r)$, the residue classes can be chosen so that every integer $x$ with $1\\le x\\le n$ satisfies $x\\equiv c_p\\pmod p$ for at least $r$ distinct primes $2\\le p\\le n$?",
+          "title": "Erdős’s question on prime residue class coverings of any fixed multiplicity",
+          "value": "The target fixes the order of the multiplicity, threshold and interval quantifiers, which a full solution must satisfy."
+        },
+        "zh": {
+          "statement": "对每个固定的正整数 $r$，是否存在依赖于 $r$ 的阈值 $N_0(r)$，使得对每个 $n\\ge N_0(r)$ 都能选取这些剩余类，并使每个满足 $1\\le x\\le n$ 的整数 $x$ 都对至少 $r$ 个满足 $2\\le p\\le n$ 的不同素数满足 $x\\equiv c_p\\pmod p$？",
+          "title": "Erdős 的任意固定重数素数模剩余类覆盖问题",
+          "value": "固定重数、阈值和区间长度的量词顺序，使完整解答需要覆盖每个固定重数。"
+        }
+      }
+    }
+  }
 }
